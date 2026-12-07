@@ -41,7 +41,7 @@ Clerk's test mode makes these identities safe to type into the real app.
 
 The source of truth for these names is `Sources/ClerkKitUI/Components/Auth/ClerkAccessibilityIdentifiers.swift`. Keep this table in sync with it. The identifiers are internal test hooks, not public API, and they can change.
 
-On the standard settings an email sign-in for a user with no password goes straight to the email code screen. The email link is off there. With it on, the sign-in starts on the email-link screen unless the app prefers the email code, as [Sign in with an email code](./sign-in-email-code.md) describes. Sign-up mode uses the start screen's `clerk.auth.start.identifier` field for the email.
+On the standard settings an email sign-in for a user with no password goes straight to the email code screen. The email link is off there. With it on, the sign-in starts on the email-link screen unless the app prefers the email code, as [Sign in with an email code](./sign-in-email-code.md) describes, and an email sign-up verifies with the link on the same terms, as [Sign up](./sign-up.md) describes. Sign-up mode uses the start screen's `clerk.auth.start.identifier` field for the email.
 
 ## Driving conventions
 
@@ -65,7 +65,7 @@ Each feature file starts with an H1 title and one paragraph describing the user-
 - [Sign in with an SMS code](./sign-in-phone-code.md) covers requesting and entering the SMS code from the AuthView sheet the home opens.
 - [Custom sign-in flow](./custom-flow-sign-in.md) covers E2EHost's own form on `clerk.auth.signInWithPhoneCode(phoneNumber:)`.
 - [Custom reverification flow](./custom-flow-reverification.md) covers E2EHost's own form that reverifies the session with a reset password email code and a new password, then signs in through AuthView with that password.
-- [Sign up](./sign-up.md) covers requesting the sign-up code, completing sign-up with a password from the full-screen AuthView and from the AuthView sheet the home opens, and signing up with a phone number.
+- [Sign up](./sign-up.md) covers requesting the sign-up code, completing sign-up with a password from the full-screen AuthView and from the AuthView sheet the home opens, signing up with a phone number, and which of the email link and the email code an email sign-up verifies with when the instance offers both, with and without `AuthView`'s `preferredEmailStrategy`.
 - [Session persistence](./session-persistence.md) covers a session that survives a restart of the app.
 - [User button and profile](./user-button-and-profile.md) covers UserButton, UserProfileView, its Manage account and Security screens, sign-out, and deleting the account.
 - [Session tasks](./session-tasks.md) covers the setup-MFA and choose-organization tasks after sign-in, the setup-MFA task after sign-up, the setup-MFA task that offers only SMS when the authenticator app is off, and finishing the setup-MFA task with an authenticator code.

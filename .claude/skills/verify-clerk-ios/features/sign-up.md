@@ -1,18 +1,20 @@
 # Sign up
 
-A new user types a new email address or phone number into AuthView in sign-up mode, verifies it with a one-time code, sets a password, and ends up signed in.
+A new user types a new email address or phone number into AuthView in sign-up mode, verifies it with a one-time code, sets a password, and ends up signed in. On an instance that also offers the email link for verification, an email sign-up verifies with the link unless the app sets `AuthView`'s `preferredEmailStrategy(.emailCode)`.
 
 ## Sub-features
 
 - `complete` accepts the code, takes a password, and signs the new user in.
 - `complete-from-sheet` does the same in the sheet that the home's `Sign in` button opens, and the sheet closes itself.
 - `phone` starts with a phone number, verifies it by SMS code, then collects the email and the password that the standard settings require.
+- `preferred-email-strategy` turns the email link on beside the email code. With no preferred email strategy an email sign-up lands on the email-link screen. With the email code preferred it lands on the code screen and completes with the code and a password.
 
 ## How to get to it (user POV)
 
 - Open AuthView in sign-up mode (`authMode: 'signUp'`), type a new email address, and tap Continue.
 - AuthView in `signInOrUp` mode, which a launch with no `authMode` gets, also signs up an address that no user has. Its sign-in fails with `form_identifier_not_found`, so AuthView signs up with the address instead and shows the same code screen (`AuthStartView.swift`, `signIn(withSignUp:)`). `auth-start` and `sign-in-phone-code/complete` launch in that mode, but none types an address that no user has, so no committed spec drives this sign-up.
 - Type the code, then a password, and tap Continue.
+- With the email link on, the same steps land on the email-link screen. From the home's `Sign in preferring the email code` they land on the email code screen. That button opens AuthView in the launch's `authMode`, so in sign-up mode it signs up.
 - For a phone sign-up, tap `Use phone number` on the start screen, type the number, and tap Continue. Type the SMS code, then the email address, its code, and a password.
 
 ## Driving it with verify
@@ -27,7 +29,8 @@ Preconditions:
 - **Complete sign-up.** The spec then fills `clerk.auth.signUp.code` with `CLERK_TEST_CODE`, waits for the first `clerk.auth.signUp.password` node, fills it with `runPassword(host.runId)`, taps `clerk.auth.signUp.continue`, and waits for the home to show `Signed in as` the new email with a user ID. Screenshot `signed-up`.
 - **Complete sign-up in the sheet.** The second test of `complete.e2e.ts` launches with `authMode: 'signUp'`, taps `e2e.auth.signIn`, and does the same steps in the sheet. The home is readable only after the sheet has closed, so `Signed in as` the new email is also the proof that the sheet closed itself. Screenshot `signed-up-from-sheet`.
 - **Sign up with a phone number.** Run `e2e-tests/bin/control-clerk-ios run sign-up/phone`. The spec taps `clerk.auth.start.identifierSwitcher`, fills `clerk.auth.start.phoneNumber` with the ten digits of the reserved number, taps `clerk.auth.start.continue`, and expects `Check your phone`. Screenshot `signup-phone-code`. It fills `clerk.auth.signUp.code` with `CLERK_TEST_CODE`, fills the email on the `clerk.auth.signUp.emailAddress` screen, taps `clerk.auth.signUp.continue`, expects `Check your email`, fills the code again, sets the password, and waits for the home to show `Signed in as` the email. Screenshot `signed-up-with-phone`.
-- **Proof.** Both specs pass. `run.json` lists the email under `identities` with the id of the user the form created.
+- **Preferred email strategy.** Run `e2e-tests/bin/control-clerk-ios run sign-up/preferred-email-strategy`. Each of its two tests sets `auth_email.sign_in_strategies` and `auth_email.verification_strategies` to the email code and the email link with `host.useSettings`, gets an email from `host.newEmail()`, and launches with `authMode: 'signUp'`. The first taps `e2e.auth.signInFullScreen`, continues with the email, expects the `Open email app` button, and expects it still on screen 3 seconds later, with the email on the email-link screen. Screenshot `no-preference`. The second taps `e2e.auth.signInPreferringEmailCode`, continues with the email, expects `clerk.auth.signUp.code` with the email, and expects it still on screen 3 seconds later. Screenshot `email-code-preferred`. It then fills `CLERK_TEST_CODE`, sets the run password, and waits for the home to show `Signed in as` the new email. Screenshot `signed-up`.
+- **Proof.** The specs pass. `run.json` lists the email under `identities` with the id of the user the form created.
 
 ## Gotchas
 
