@@ -18,6 +18,8 @@ struct AuthStartView: View {
   @Environment(AuthNavigation.self) private var navigation
   @Environment(AuthState.self) private var authState
   @Environment(\.dismissKeyboard) private var dismissKeyboard
+  @Environment(\.clerkAuthStartTitle) private var customTitle
+  @Environment(\.clerkAuthStartSubtitle) private var customSubtitle
 
   // MARK: - State
 
@@ -163,6 +165,10 @@ struct AuthStartView: View {
   // MARK: - Display Strings
 
   private var titleString: LocalizedStringKey {
+    customTitle.map { LocalizedStringKey($0) } ?? defaultTitleString
+  }
+
+  private var defaultTitleString: LocalizedStringKey {
     switch authState.mode {
     case .signIn, .signInOrUp:
       if let appName = clerk.environment?.displayConfig.applicationName {
@@ -176,6 +182,10 @@ struct AuthStartView: View {
   }
 
   private var subtitleString: LocalizedStringKey {
+    customSubtitle.map { LocalizedStringKey($0) } ?? defaultSubtitleString
+  }
+
+  private var defaultSubtitleString: LocalizedStringKey {
     switch authState.mode {
     case .signIn, .signInOrUp:
       "Welcome! Sign in to continue"
