@@ -300,7 +300,10 @@ extension AuthStartView {
   private var headerSection: some View {
     VStack(spacing: 8) {
       HeaderView(style: .title, text: titleString)
-      HeaderView(style: .subtitle, text: subtitleString)
+      // An empty line from clerkAuthStartHeading leaves this one out.
+      if customSubtitle?.isEmpty != true {
+        HeaderView(style: .subtitle, text: subtitleString)
+      }
     }
     .padding(.bottom, 32)
   }

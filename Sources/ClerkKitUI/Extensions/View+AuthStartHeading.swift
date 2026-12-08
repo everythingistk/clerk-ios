@@ -21,11 +21,12 @@ extension View {
   ///
   /// Without it, the screen says "Continue to" plus the app's name and
   /// "Welcome! Sign in to continue" (or sign-up mode's own lines). Pass nil
-  /// for either to keep Clerk's own line.
+  /// for either to keep Clerk's own line, or an empty subtitle to leave the
+  /// line under the heading out.
   ///
   /// - Parameters:
   ///   - title: The heading.
-  ///   - subtitle: The line under the heading.
+  ///   - subtitle: The line under the heading; empty leaves it out.
   /// - Returns: A view whose first auth screen shows these lines.
   public func clerkAuthStartHeading(title: String?, subtitle: String?) -> some View {
     environment(\.clerkAuthStartTitle, title)
